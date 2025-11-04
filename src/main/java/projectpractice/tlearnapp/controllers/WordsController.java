@@ -17,8 +17,9 @@ public class WordsController {
 
     @GetMapping
     @ApiResponse(description = "gives an english word", responseCode = "200")
+    @ApiResponse(description = "word wasn't found", responseCode = "404")
     @ApiResponse(description = "an error occurred", responseCode = "500")
     public GetWordResponse getWord() {
-        return wordsService.getWord();
+        return wordsService.getRandomWord();
     }
 }
